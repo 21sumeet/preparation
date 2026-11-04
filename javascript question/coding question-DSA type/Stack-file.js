@@ -261,3 +261,62 @@ var minAddToMakeValid = function(s) {
     }
     return stack.length;
 };
+
+// // 155. Min Stack - java - 155
+// class MinStack {
+//     Stack<Integer> MinStack ;
+//     Stack <Integer> Stack ;
+
+//     public MinStack() {
+//         Stack = new Stack<>();
+//         MinStack= new Stack<>();
+//     }
+//     public void push(int val) {
+//         Stack.push(val);
+//         if (MinStack.isEmpty()) {
+//             MinStack.push(val);
+//         } else {
+//             MinStack.push(Math.min(val, MinStack.peek()));
+//         }
+//     }
+//     public void pop() {
+//         MinStack.pop();
+//         Stack.pop();
+
+//     }
+//     public int top() {
+//         return Stack.peek();
+//     }
+//     public int getMin() {
+//         return MinStack.peek();
+//     }
+// }
+class MinStack {
+    constructor() {
+        this.stack = [];     // main stack
+        this.minStack = [];  // tracks minimum
+    }
+    
+    push(val) {
+        this.stack.push(val);
+        
+        if(this.minStack.length === 0) {
+            this.minStack.push(val);
+        } else {
+            this.minStack.push(Math.min(val, this.minStack[this.minStack.length - 1]));
+        }
+    }
+    
+    pop() {
+        this.minStack.pop();
+        this.stack.pop();
+    }
+    
+    top() {
+        return this.stack[this.stack.length - 1];
+    }
+    
+    getMin() {
+        return this.minStack[this.minStack.length - 1];
+    }
+}
