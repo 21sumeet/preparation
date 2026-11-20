@@ -173,3 +173,36 @@ class MyStack {
 //         return size == capacity;
 //     }
 // }
+
+
+// // 933. Number of Recent Calls - java - 933
+// import java.util.LinkedList;
+// import java.util.Queue;
+
+// class RecentCounter {
+//     private Queue<Integer> queue;
+
+//     public RecentCounter() {
+//         queue = new LinkedList<>();
+//     }
+
+//     public int ping(int t) {
+//         queue.add(t);
+//         while (!queue.isEmpty() && queue.peek() < t - 3000) {
+//             queue.remove();
+//         }
+//         return queue.size();
+//     }
+// }
+class RecentCounter {
+    constructor() {
+        this.queue = [];
+    }
+    ping(t) {
+        this.queue.push(t);
+        while (this.queue.length > 0 && this.queue[0] < t - 3000) {
+            this.queue.shift();
+        }
+        return this.queue.length;
+    }
+}
