@@ -32,3 +32,20 @@ console.log("A" === "a"); // false ....bcoz case sensitive and have different as
 console.log("A".charCodeAt(0)); // Output: 65
 console.log("a".charCodeAt(0)); // Output: 97
 console.log(String.fromCharCode(65)); // Output: "A"
+
+
+
+// basic question : count char freq in string :
+const str = "My name is Sumeet";
+function count(string){
+  let map = new Map();
+  for(let value of string){
+    if(map.has(value)){
+      map.set(value , map.get(value)+1)
+    }else{
+      map.set(value, 1);
+    }
+  }
+  console.log(map);
+}
+count(str);
