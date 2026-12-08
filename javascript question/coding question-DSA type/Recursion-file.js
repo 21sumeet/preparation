@@ -44,3 +44,25 @@ function printPermutations(remaining, answer = "") {
 // Run the function
 printPermutations("abc");
 
+------------------------------------------------------------------------------------------------------------------
+// //reverse simple string using recursion 
+// //java
+// public static void reverse(String str, String ans){
+//     if(str.length()==0){
+//         System.out.println(ans);
+//         return;
+//     }
+//     char lastchar = str.charAt(str.length() - 1);
+//     String newans = ans + lastchar;
+//     reverse(str.substring(0,str.length() - 1), newans);
+// }
+function reverse(str, ans) {
+    if (str.length === 0) {
+        console.log(ans);
+        return;
+    }
+    let lastchar = str[str.length - 1];
+    let newans = ans + lastchar;
+    reverse(str.slice(0, str.length - 1), newans);
+}
+reverse("abcd", "");
