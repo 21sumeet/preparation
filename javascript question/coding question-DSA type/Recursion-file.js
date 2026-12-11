@@ -66,3 +66,37 @@ function reverse(str, ans) {
     reverse(str.slice(0, str.length - 1), newans);
 }
 reverse("abcd", "");
+
+---------------------------------------------------------------------------------------------------------------------
+// // Print binary string : n=3, output : 000, 001 ,010, 100, 101 
+// // java
+// class Main {
+//     public static void binary(int n, String current, char lastChar) {
+//     if (current.length() == n) {
+//         System.out.println(current);
+//         return;
+//     }
+//     binary(n, current + "0", '0');           // always can add 0
+//     if (lastChar != '1') {
+//         binary(n, current + "1", '1');       // add 1 only if last wasn't 1
+//     }
+// }
+//     public static void main(String[] args) {
+//         binary(3, "", ' ');
+//     }
+// }
+function binary(n, current, lastChar) {
+    // BASE CASE: built a string of length n
+    if (current.length === n) {
+        console.log(current);
+        return;
+    }
+    // Always can add '0'
+    binary(n, current + "0", '0');
+
+    // Can add '1' only if last char was NOT '1'
+    if (lastChar !== '1') {
+        binary(n, current + "1", '1');
+    }
+}
+binary(3, "", ' ');   // start with empty string, sentinel lastChar
