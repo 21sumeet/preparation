@@ -68,6 +68,32 @@ function reverse(str, ans) {
 reverse("abcd", "");
 
 ---------------------------------------------------------------------------------------------------------------------
+// //Reverse Number using Recursion
+// //java
+// public static int reverse_number(int num, int rev){
+//     //base condition
+//     if(num == 0){
+//         return rev;
+//     }
+
+//     //get remainder 
+//     int remainder = num % 10;
+//     rev = rev * 10 + remainder;
+
+//     // Recursive call with the remaining digits
+//     return reverse_number(num / 10, rev);
+// } 
+function reverseNumber(num, rev = 0) {
+  if (num === 0) {
+    return rev;
+  }
+  const remainder = num % 10;
+  rev = rev * 10 + remainder;
+  return reverseNumber(Math.trunc(num / 10), rev);
+}
+console.log(reverseNumber(12345)); // 54321
+
+---------------------------------------------------------------------------------------------------------------------
 // // Print binary string : n=3, output : 000, 001 ,010, 100, 101 
 // // java
 // class Main {
