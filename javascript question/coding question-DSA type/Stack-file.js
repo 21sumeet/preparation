@@ -320,3 +320,59 @@ class MinStack {
         return this.minStack[this.minStack.length - 1];
     }
 }
+
+
+// // 402. Remove k digit - java - 402
+// public String removeKdigits(String num, int k) {
+//     Stack<Character> stack = new Stack<>(); 
+
+//     // Traverse the digits one by one
+//     for(char digit : num.toCharArray()){
+//         while(!stack.isEmpty() && k > 0 && stack.peek() > digit){
+//             stack.pop();
+//             k--;
+//         }
+//         stack.push(digit);
+//     }
+
+//     // Handle remaining k (e.g., if digits were already increasing like "1234")
+//     while (k > 0 && !stack.isEmpty()) {
+//         stack.pop();
+//         k--;
+//     }
+
+//     StringBuilder sb = new StringBuilder();
+//     while (!stack.isEmpty()) {
+//         sb.append(stack.pop());
+//     }
+//     sb.reverse();
+
+//     // Remove leading zeros
+//     while (sb.length() > 0 && sb.charAt(0) == '0') {
+//         sb.deleteCharAt(0);
+//     }
+
+//     // Return "0" if nothing is left
+//     return sb.length() == 0 ? "0" : sb.toString();
+// }
+var removeKdigits = function(num, k) {
+    const stack = [];
+    // 1. Traverse the digits one by one
+    for (const digit of num) {
+        // Pop larger previous digits while k > 0
+        while (stack.length > 0 && k > 0 && stack[stack.length - 1] > digit) {
+            stack.pop();
+            k--;
+        }
+        stack.push(digit);
+    }
+    // 2. Remove remaining digits from the end if k > 0
+    while (k > 0 && stack.length > 0) {
+        stack.pop();
+        k--;
+    }
+    // 3. Join into a string and strip leading zeros
+    const result = stack.join('').replace(/^0+/, '');
+    // 4. Return "0" if the string is empty
+    return result.length === 0 ? "0" : result;
+};
